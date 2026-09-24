@@ -1,408 +1,121 @@
-# Atheryon Website — IA & Content Issues
+# Atheryon website: IA review, refreshed
 
-Drafted from the 2026-05-11 IA review on branch `claude/review-site-ia-seBMs`. Each section is shaped to paste directly into a GitHub issue: copy the heading as the title, the labels line, and the body underneath.
+Reviewed 2026-09-24 against `dev` at `2f96d3a`, from the built `out/` (rendered text, titles, canonicals and the internal link graph of all 25 pages) plus a live check of www.atheryon.com.au.
 
----
+This replaces the 2026-05-11 issue list. Almost everything in that list is gone: the old service pages redirect, `/privacy` and `/terms` exist, the "50+ programs / 10x" stats are gone, the homepage stat ($20bn+) is backed by a case on `/experience`, About has two named co-founder bios, and `/contact` posts to Formspree.
 
-## P0 — Broken links and orphaned routes
+## What works now
 
-### Issue 1: Footer links to `/privacy` and `/terms` but neither page exists
+- **The top layer is coherent.** Home, `/ma`, `/data-ai`, `/experience`, `/about`, `/contact` share one shell, one nav (`M&A SERVICES · DATA & AI · ABOUT` + Contact Us), one sector line and one voice. They pass the copy rules (no stray em dashes, no "actually", no banned fillers).
+- **Proof is real and anonymised.** Eight cases on `/experience` with Context / Role / Outcome and dollar figures. That was the biggest gap in May.
+- **`/ma` is the strongest page.** Four service lines, three workflows with input → output, a clear engagement model.
 
-**Labels:** `bug`, `legal`, `p0`
-
-**Problem**
-`src/content/site.ts:1171-1172` adds Privacy Policy and Terms of Service to the footer, but there are no `src/app/privacy/` or `src/app/terms/` routes. Both footer links 404.
-
-**Acceptance criteria**
-- [ ] `/privacy` renders a Privacy Policy page (real content, not Lorem).
-- [ ] `/terms` renders a Terms of Service page.
-- [ ] Both pages are added to `sitemap.xml` and to `site.pages`.
-- [ ] Footer links resolve with 200 in `npx next build` output.
-
-**Files**
-- `src/content/site.ts:1168-1173`
-- `src/app/privacy/page.tsx` (new)
-- `src/app/terms/page.tsx` (new)
-- `public/sitemap.xml`
+The problems are now almost all in the **second layer**: the function-2 depth pages (`/labs`, `/offers/*`, `/system`, `/themes/*`) written for an earlier positioning and never brought across.
 
 ---
 
-### Issue 2: `sitemap.xml` lists non-existent `/mergers-acquisitions/` route
+## P0: SEO and link hygiene (small, mechanical)
 
-**Labels:** `bug`, `seo`, `p0`
+### 1. Canonicals and sitemap point at a host that redirects
+`metadataBase` in `src/app/layout.tsx:36` is `https://atheryon.com.au`. Live, the apex 301s to `https://www.atheryon.com.au/`. Every canonical and every sitemap `<loc>` points at a redirect, which tells search engines the preferred URL is one that never returns 200.
+- [ ] Set `metadataBase` to `https://www.atheryon.com.au`.
+- [ ] Rewrite `public/sitemap.xml` (and `robots.txt` / `llms.txt` if they carry the host) to `www`.
 
-**Problem**
-`public/sitemap.xml:23` advertises `https://atheryon.com.au/mergers-acquisitions/` but the actual route is `/m-and-a-execution/`. Crawlers hit a 404 and the page may not be indexed.
+### 2. Sitemap lists the retired `/approach`
+`/approach` was retired in `cbf8afd` and 301s to `/data-ai`, but it is still in `sitemap.xml`.
+- [ ] Remove it. Consider a test in `tests/ia.spec.ts` that every sitemap entry builds to a page in `out/`.
 
-**Acceptance criteria**
-- [ ] Replace `/mergers-acquisitions/` with `/m-and-a-execution/` in `sitemap.xml`.
-- [ ] Audit every other `<loc>` in `sitemap.xml` against `src/app/` to confirm parity.
-- [ ] Add any missing pages (e.g. `/programs`, `/programs/mib-insight`, `/cdm-platform`).
+### 3. `/themes` is orphaned
+No page links to `/themes`. Three of its seven children (front-office-trading, treasury, entity-intelligence) are reachable only through it, so they are also orphaned. All eight are in the sitemap and live with a 200.
+- [ ] Decide: link it from the depth sub-nav (next to Labs / System / Offers), or retire it with a 301 (see issue 6).
 
-**Files**
-- `public/sitemap.xml`
-
----
-
-### Issue 3: `/what-we-deliver` is in the sitemap but missing from header nav
-
-**Labels:** `ia`, `navigation`, `p0`
-
-**Problem**
-The page exists (`src/app/what-we-deliver/page.tsx`) and is in `sitemap.xml:14`, but it is not in `Header.tsx` `mainNav` or in `site.servicesNav`. The only way to reach it is by typing the URL.
-
-**Acceptance criteria**
-- [ ] Decide: keep the page and add it to nav, or delete it.
-- [ ] If kept: add to header nav (top-level or Services dropdown) with a coherent label.
-- [ ] If deleted: remove from `sitemap.xml` and from `site.pages`.
-
-**Files**
-- `src/components/Header.tsx:9-23`
-- `src/content/site.ts:18-23`
-- `src/app/what-we-deliver/page.tsx`
+### 4. CLAUDE.md still lists `approach` as a firm-level route
+- [ ] Update the Key paths section.
 
 ---
 
-## P1 — Navigation taxonomy
+## P1: The depth layer contradicts the firm layer
 
-### Issue 4: Services dropdown is missing AI-Ready Data, Reference Architectures, Labs, and Programs
+### 5. Two firms on one site
+The top layer presents a two-co-founder advisory firm for boards, deal teams and FS executives. The depth layer presents a software product built by one person, sold to AI labs and desk heads:
+- `/labs`: "One capital-markets expert directed AI to build it", "Already inside the AI and financial-data ecosystem AI labs care about".
+- `/offers`: "Three commercial paths into the Atheryon platform", with Consult described as engaging Terry.
+- `/offers/consult` title: "Engage the builder — Atheryon Labs".
+- `/data-ai/supply-chain`: "Atheryon's principal" (singular) and "Terence Tsakiris", where every other page says Terry and treats him as one of two co-founders.
 
-**Labels:** `ia`, `navigation`, `p1`
+A visitor who clicks from `/data-ai` into Labs lands in a different company. This is the main IA decision left: **is the platform a product line of the firm, or evidence for function 2?** The answer sets the depth layer's nav, voice and audience.
 
-**Problem**
-`site.servicesNav` (`site.ts:18-23`) lists only CDM Platform, Recovery & Migration, M&A Execution, Capability Enablement. AI-Ready Data, Reference Architectures, Labs, and Programs are full pages but never surface in the Services menu, so visitors on one of those pages cannot navigate sideways to peer offerings.
+### 6. Unsupported numbers on `/themes`
+Seven "normally takes 9–12 months → with us, 6–8 weeks" claims. Three are on themes marked **ROADMAP**, so they state a delivery time for something not yet built. `/labs` carries "Weeks vs. multi-year consultancy programmes". None trace to a case on `/experience`, and CLAUDE.md's first rule is never to invent a number.
+- [ ] TODO(terry): source for each before/after figure, or remove them.
+- [ ] At minimum, drop the "with us" figure from ROADMAP themes.
 
-**Acceptance criteria**
-- [ ] Establish a content model: Services vs. IP/Products vs. Resources.
-- [ ] Either expand `servicesNav` to include all service-shaped pages, or introduce a second dropdown (e.g. "Resources" or "Platform").
-- [ ] Each service page links to at least two peer pages (cross-linking).
+### 7. `/labs` names a client that `/experience` anonymises
+`/labs` Flagship 01: "Same problem class I owned on CBA Markets ODS". `/experience` describes the same work as "Major Australian Bank, Institutional Banking & Markets". Either the client is named or it isn't.
+- [ ] TODO(terry): confirm which, then make both pages agree.
 
-**Files**
-- `src/content/site.ts:18-23`
-- `src/components/Header.tsx`
-- `src/components/Footer.tsx`
+### 8. `/labs` still names mortgages
+The coverage list and §01 include "Mortgages" as a banking function. CLAUDE.md records mortgages as retired from the public site on 2026-08-12/15.
+- [ ] TODO(terry): keep as a platform domain, or remove.
 
----
+### 9. The same offer is described three ways
+"Buy the code" is "a licensable asset … deployable into your own estate" on `/offers`, "the reference implementation as a case study or co-marketed proof point" on `/labs`, and "marketplace-bound … licensed as a reference platform, or operated under managed-service terms" on `/system`. Consult is "30-day diagnostic through to multi-quarter build" on one page and "architecture and delivery advisory for AI labs" on another.
+- [ ] One definition per offer, stated on `/offers` and referenced elsewhere.
 
-### Issue 5: Top-level nav has five overlapping buckets
-
-**Labels:** `ia`, `navigation`, `p1`
-
-**Problem**
-"How We Work", "What We Deliver", "Services", "Programs", and "Reference Architectures" all live in the top nav with no clear distinction. A first-time visitor has no mental model for which bucket to click.
-
-**Acceptance criteria**
-- [ ] Define the role of each bucket in a short internal note (one sentence each).
-- [ ] Rename or consolidate so any item belongs in exactly one place.
-- [ ] Mobile and desktop nav reflect the same taxonomy.
-
-**Files**
-- `src/components/Header.tsx`
-- `src/components/Footer.tsx`
-- `src/content/site.ts`
+### 10. Depth pages have their own footer
+Depth pages add a **Technology** column (Labs, System, Offers) that the firm pages don't show. The shell reads as two sites.
+- [ ] Either one footer everywhere, or a deliberate depth footer that also shows the way back to the functions.
 
 ---
 
-### Issue 6: Service pages are dead ends — no cross-linking
+## P1: Copy rules on the depth layer
 
-**Labels:** `ia`, `content`, `p1`
+Counted on rendered text, excluding the `<title>`:
 
-**Problem**
-`/recovery-migration`, `/capability-enablement`, `/m-and-a-execution`, `/cdm-platform`, `/ai-ready-data` do not link to each other or to related Reference Architectures. Users who land via search have no way to explore adjacent offerings.
+| Page | Em dashes (max 1) | Other breaches |
+|---|---|---|
+| `/labs` | 16 | "actually" ("What the platform actually does"); 3 corrective contrasts |
+| `/labs/themes` | 12 | |
+| `/system` | 7 | "production-grade"; "front-to-back"; "(not screenshots or UI gallery)"; fragment "No demoware." |
+| `/offers/code` | 4 | "production-grade" |
+| `/offers/prompts` | 4 | 3 corrective contrasts |
+| `/themes/*` | 2 to 4 each | internal phrasing in public copy: "buyer themes", "desk-head pocket of pain" (also in the meta description) |
 
-**Acceptance criteria**
-- [ ] Every service page includes a "Related" section linking to at least two peer pages.
-- [ ] Each service page links to at least one Reference Architecture where applicable.
+The firm pages are clean. One firm-page breach: `/about` §02 has two corrective contrasts ("rarely struggle because of strategy. They struggle because…" and "not by plans approved or deals signed, but by…").
 
-**Files**
-- All `src/app/*/page.tsx` under the service routes
-- Possibly a new `RelatedLinks` component
-
----
-
-## P1 — Missing proof and credibility
-
-### Issue 7: No case studies on service pages
-
-**Labels:** `content`, `credibility`, `p1`
-
-**Problem**
-`CaseStudy.tsx` is rendered only on the homepage. Service pages claim outcomes ("we recover what others abandon", "50+ programs recovered") with no named proof. Even an NDA-friendly anonymised case (sector, size, problem, outcome, metric) would help.
-
-**Acceptance criteria**
-- [ ] Add at least one case study (anonymised if needed) to `/recovery-migration`, `/capability-enablement`, `/m-and-a-execution`, `/cdm-platform`.
-- [ ] If real case data is unavailable, state explicitly that detailed case studies are shared under NDA on request.
-
-**Files**
-- `src/components/CaseStudy.tsx`
-- Service `page.tsx` files
-- `src/content/site.ts`
+- [ ] One copy pass over `/labs`, `/labs/themes`, `/system`, `/offers/*`, `/themes/*` against the CLAUDE.md rules. Best done after issue 5 is decided, since the voice may change.
 
 ---
 
-### Issue 8: `/about` has no team / leadership bios
+## P2: Firm-layer polish
 
-**Labels:** `content`, `credibility`, `p1`
+### 11. Sector line drifts on `/data-ai`
+Home, `/ma` and the meta descriptions say "capital markets, banking, wealth and non-bank financial institutions". The `/data-ai` hero says "capital markets, banking, wealth and other regulated industries". The function-2 service lines and all three function-2 cases are markets work, so banking, wealth and NBFIs are asserted for function 2 but not shown.
+- [ ] Use the canonical sector line.
+- [ ] TODO(terry): is there a banking, wealth or NBFI example for function 2?
 
-**Problem**
-About references "senior practitioners" as the core differentiator, but lists no names, photos, or bios beyond the founder. For a senior-led consultancy this directly undermines the pitch.
+### 12. About's audience line only covers function 1
+"We work with Boards, executive teams, investors, private equity sponsors and corporate development teams." These are M&A buyers. The function-2 buyers (CDO, CRO, COO, heads of markets technology) aren't named.
 
-**Acceptance criteria**
-- [ ] Add named team profiles (photo, role, 2-3 line bio, LinkedIn) to `/about`.
-- [ ] If team is intentionally a network rather than a roster, say so explicitly and explain how engagement staffing works.
+### 13. "Founded on a simple observation" appears twice
+It opens `/ma` and About §02, with different observations. Keep it on one page.
 
-**Files**
-- `src/app/about/page.tsx`
-- `src/content/site.ts` (around `pages.about`)
+### 14. `/data-ai` §04 carries too much
+"How the function delivers" holds the approach paragraph, four delivery examples, five principles, embedded delivery and three engagement paths. That is what `/approach` used to be. The Labs / M&A / Supply Chain link cards sit unnumbered between §02 and §03.
+- [ ] Split §04 into delivery examples, principles and engagement, and give the link cards a section or move them.
+- [ ] The bullet "AI agents have been used to migrate from AWS to Azure." in service line 01 reads as a stray claim. Move it to an example or drop it.
 
----
+### 15. "Enquiries are treated as confidential." renders twice on `/contact`
+It is the subheading and the first line of the side panel (`site.ts:960` and `:1863`). Keep one.
 
-## P1 — Undefined jargon
-
-### Issue 9: Define "Canonical Data Model" / CDM on first use
-
-**Labels:** `content`, `clarity`, `p1`
-
-**Problem**
-CDM is central to the offering but never defined in plain language. A CFO landing on `/cdm-platform` cannot tell what it is or why they need one.
-
-**Acceptance criteria**
-- [ ] On `/cdm-platform` and on the homepage CDM teaser, add a one-sentence plain-English definition (e.g. "A single shared definition of every business concept — so 'trade' means the same thing in trading, ops, risk, and compliance.")
-- [ ] Linked tooltip or inline definition on first mention site-wide.
-
-**Files**
-- `src/content/site.ts` (search for "Canonical Data Model")
-- `src/app/cdm-platform/page.tsx`
+### 16. Programme / program
+`/data-ai`, `/ma` and `/experience` use "program". `/data-ai/supply-chain`, `/labs` and `/offers/consult` use "programme". Pick one. Australian government style is "program".
 
 ---
 
-### Issue 10: Define Bronze / Silver / Gold pipeline tiers with a concrete example
-
-**Labels:** `content`, `clarity`, `p1`
-
-**Problem**
-The Bronze/Silver/Gold pattern is referenced on the homepage and `/reference-architectures` as if universally known. Current description is abstract.
-
-**Acceptance criteria**
-- [ ] Add a worked example on `/reference-architectures` (e.g. "Bronze: raw trade feed from exchange. Silver: standardised and deduplicated. Gold: governance-tracked, ready for regulatory reporting.")
-- [ ] Tooltip/footnote on first mention elsewhere.
-
-**Files**
-- `src/content/site.ts` (`referenceArchitecturesTeaser`)
-- `src/app/reference-architectures/page.tsx`
-
----
-
-### Issue 11: Expand the "MiB" acronym
-
-**Labels:** `content`, `clarity`, `p1`
-
-**Problem**
-"MiB Insight" appears in nav and on `/programs/mib-insight` but the acronym is never expanded. Implied to mean "Market-in-a-Box" but never stated.
-
-**Acceptance criteria**
-- [ ] Define MiB on first use on `/programs` and `/programs/mib-insight`.
-- [ ] Consider a `/programs` index page if more programs are planned.
-
-**Files**
-- `src/content/site.ts` (`pages.programs`, `pages.mibInsight`)
-- `src/app/programs/page.tsx`
-- `src/app/programs/mib-insight/page.tsx`
-
----
-
-### Issue 12: Define "regulator-credible"
-
-**Labels:** `content`, `clarity`, `p1`
-
-**Problem**
-"Regulator-credible" is a recurring differentiator (homepage tagline, multiple service pages) but never defined operationally. Means what — lineage? audit trails? signed controls?
-
-**Acceptance criteria**
-- [ ] Add a one-line definition on the homepage and on `/how-we-work`.
-- [ ] Use the same definition consistently across pages.
-
-**Files**
-- `src/content/site.ts` (search for "regulator-credible")
-- `src/app/how-we-work/page.tsx`
-
----
-
-### Issue 13: Add plain-English subheadings to jargon-heavy service names
-
-**Labels:** `content`, `clarity`, `p1`
-
-**Problem**
-"Capability Enablement", "Recovery & Migration", "Reference Architectures", "AI-Ready Data" are insider terms. Each page should have a single plain-English subheading under the hero so a non-specialist understands within five seconds.
-
-**Acceptance criteria**
-- [ ] Each of the four pages has a one-sentence "what this is" subheading directly under the hero headline.
-- [ ] Subheadings use no acronyms or undefined terms.
-
-**Files**
-- `src/app/capability-enablement/page.tsx`
-- `src/app/recovery-migration/page.tsx`
-- `src/app/reference-architectures/page.tsx`
-- `src/app/ai-ready-data/page.tsx`
-- `src/content/site.ts`
-
----
-
-### Issue 14: Tooltips or footnotes for regulator acronyms
-
-**Labels:** `content`, `clarity`, `p2`
-
-**Problem**
-CFTC, EMIR, MAS, JFSA, HKMA, ASIC, FCA, OSFI, ISDA CDM, FpML appear listed by jurisdiction but never explained. Fine for insiders, opaque to buying committees.
-
-**Acceptance criteria**
-- [ ] First mention of each acronym has a tooltip or one-line expansion.
-- [ ] Optional: a small "Glossary" section on `/about` or `/how-we-work`.
-
-**Files**
-- `src/content/site.ts` (around lines 451-580)
-- Consider a `Tooltip` component or `<abbr>` usage
-
----
-
-## P2 — Missing site features
-
-### Issue 15: No FAQ on service pages
-
-**Labels:** `content`, `p2`
-
-**Problem**
-FAQ exists only on the homepage. Deep service pages — where users have specific objections — have none.
-
-**Acceptance criteria**
-- [ ] Each service page includes a FAQ of 4-6 questions addressing real buyer objections (cost, timeline, integration, IP ownership, ongoing support).
-
-**Files**
-- `src/components/FAQ.tsx`
-- Service `page.tsx` files
-- `src/content/site.ts`
-
----
-
-### Issue 16: No insights / blog / resources hub
-
-**Labels:** `content`, `seo`, `p2`
-
-**Problem**
-No place for ongoing content. Limits repeat visits, SEO compounding, and thought-leadership positioning.
-
-**Acceptance criteria**
-- [ ] Decide whether to add an `/insights` or `/blog` route.
-- [ ] If yes: scaffold the route, an index page, and at least one post (could be repurposed from existing case study or program content).
-
-**Files**
-- `src/app/insights/` (new) or `src/app/blog/` (new)
-- `src/content/site.ts`
-- `public/sitemap.xml`
-
----
-
-### Issue 17: No engagement-economics or pricing guidance
-
-**Labels:** `content`, `p2`
-
-**Problem**
-`/what-we-deliver` gives engagement *durations* but no cost framing. Only the MiB Program has a price. Buyers can't budget without contacting sales, which gates lower-intent visitors.
-
-**Acceptance criteria**
-- [ ] Add a typical engagement-cost range (or "from $X") to each service shape, or a dedicated "Engagement model" page.
-- [ ] If pricing is intentionally bespoke, say so and explain the discovery process.
-
-**Files**
-- `src/app/what-we-deliver/page.tsx`
-- `src/content/site.ts`
-
----
-
-### Issue 18: Clarify what "Reference Architectures" actually are
-
-**Labels:** `content`, `clarity`, `p2`
-
-**Problem**
-Are these diagrams? Downloadable templates? Products? Engagements? Page says "artefacts not claims" without defining the artefact.
-
-**Acceptance criteria**
-- [ ] Hero of `/reference-architectures` answers: what they are, whether visitors can use them, and how they're delivered (PDF, code, workshop, etc.).
-
-**Files**
-- `src/app/reference-architectures/page.tsx`
-- `src/content/site.ts`
-
----
-
-### Issue 19: Clarify Labs positioning
-
-**Labels:** `content`, `clarity`, `p2`
-
-**Problem**
-Labs sits in the top nav but doubles as a flagship demo, reference platform, and pitch artefact. Its role versus Services and Programs is unclear.
-
-**Acceptance criteria**
-- [ ] One-sentence positioning in the Labs hero ("Labs is our working reference platform — a live example of the approach we ship to clients.")
-- [ ] Decide whether Labs belongs in Services, Resources, or as its own bucket.
-
-**Files**
-- `src/app/labs/page.tsx`
-- `src/content/site.ts`
-- `src/components/Header.tsx`
-
----
-
-## P3 — Polish / audits
-
-### Issue 20: Per-page SEO metadata audit
-
-**Labels:** `seo`, `p3`
-
-**Problem**
-Confirm every page in `src/app/*/page.tsx` exports its own `metadata` (title, description, OG image) rather than inheriting only from `layout.tsx`.
-
-**Acceptance criteria**
-- [ ] Every route has a unique `<title>` and `<meta name="description">`.
-- [ ] OG/Twitter card tags present on every page.
-- [ ] Canonical URL set.
-
-**Files**
-- All `src/app/**/page.tsx`
-- `src/app/layout.tsx`
-
----
-
-### Issue 21: Confirm client-logo and case-study content is real, not placeholder
-
-**Labels:** `content`, `p3`
-
-**Problem**
-`ClientLogos.tsx` and `CaseStudy.tsx` exist; need to confirm they're populated with real, cleared-for-use data and that the homepage stats ("50+ Programs recovered", etc.) are defensible.
-
-**Acceptance criteria**
-- [ ] Logos are real and approved by the relevant clients.
-- [ ] Headline stats can be substantiated.
-- [ ] If not, remove or replace with honest equivalents.
-
-**Files**
-- `src/components/ClientLogos.tsx`
-- `src/components/CaseStudy.tsx`
-- `src/content/site.ts`
-
----
-
-### Issue 22: Verify Contact page provides a form and region coverage
-
-**Labels:** `content`, `p3`
-
-**Problem**
-Confirm `/contact` is a real form (not just `mailto:`) and states which regions / time zones Atheryon covers.
-
-**Acceptance criteria**
-- [ ] Contact page has a form that submits somewhere (or an honest `mailto:` with clear expectations).
-- [ ] States Atheryon's geographic coverage.
-
-**Files**
-- `src/app/contact/page.tsx`
-- `src/content/site.ts`
+## Suggested order
+
+1. **P0 (issues 1 to 4).** About an hour, no decisions needed.
+2. **Decide issue 5.** Everything in the depth layer follows from it. If the platform is **evidence for function 2**: fold `/system` and `/themes` into `/labs`, make `/offers` one section of `/labs`, drop the separate footer, and write in third person with the firm as subject. If it is **a product line**: give it a proper home in the nav and its own clearly scoped audience, and keep it out of the firm pages' voice.
+3. **Answer the TODO(terry) items (6, 7, 8, 11).** They are facts only Terry has.
+4. **Copy pass on the depth layer**, then the P2 polish.
