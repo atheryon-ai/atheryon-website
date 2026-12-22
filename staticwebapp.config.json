@@ -1,74 +1,320 @@
 {
   "routes": [
-    { "route": "/_next/static/*", "headers": { "Cache-Control": "public, max-age=31536000, immutable" } },
-
-    { "route": "/reality",                "redirect": "/",            "statusCode": 301 },
-    { "route": "/data",                   "redirect": "/system",      "statusCode": 301 },
-    { "route": "/ai-direction",           "redirect": "/themes",      "statusCode": 301 },
-    { "route": "/transformation",         "redirect": "/offers",  "statusCode": 301 },
-
-    { "route": "/cdm-platform",           "redirect": "/system",  "statusCode": 301 },
-    { "route": "/recovery-migration",     "redirect": "/offers",  "statusCode": 301 },
-    { "route": "/m-and-a-execution",      "redirect": "/offers",  "statusCode": 301 },
-    { "route": "/ma/system",              "redirect": "/ma",       "statusCode": 301 },
-    { "route": "/ma/workflows",           "redirect": "/ma",       "statusCode": 301 },
-    { "route": "/ma/offers",              "redirect": "/ma",       "statusCode": 301 },
-    { "route": "/services",               "redirect": "/ma",       "statusCode": 301 },
-    { "route": "/capability-enablement",  "redirect": "/offers",  "statusCode": 301 },
-    { "route": "/how-we-work",            "redirect": "/system",  "statusCode": 301 },
-    { "route": "/what-we-deliver",        "redirect": "/offers",  "statusCode": 301 },
-    { "route": "/ai-ready-data",          "redirect": "/system",      "statusCode": 301 },
-    { "route": "/intelligence",           "redirect": "/themes",      "statusCode": 301 },
-    { "route": "/reference-architectures","redirect": "/system",      "statusCode": 301 },
-    { "route": "/technology",             "redirect": "/data-ai", "statusCode": 301 },
-
-    { "route": "/ma/experience",              "redirect": "/experience#ma",              "statusCode": 301 },
-    { "route": "/ma/approach",                "redirect": "/ma",                         "statusCode": 301 },
-    { "route": "/ma/contact",                 "redirect": "/contact?topic=ma-execution", "statusCode": 301 },
-    { "route": "/approach",                   "redirect": "/data-ai",                    "statusCode": 301 },
-    { "route": "/data-ai/experience",         "redirect": "/experience#data-ai",         "statusCode": 301 },
-    { "route": "/data-ai/approach",           "redirect": "/data-ai",                    "statusCode": 301 },
-    { "route": "/data-ai/contact",            "redirect": "/contact?topic=data-ai",      "statusCode": 301 },
-    { "route": "/capital-markets",            "redirect": "/data-ai",                    "statusCode": 301 },
-    { "route": "/capital-markets/experience", "redirect": "/experience#data-ai",         "statusCode": 301 },
-    { "route": "/capital-markets/approach",   "redirect": "/data-ai",                    "statusCode": 301 },
-    { "route": "/capital-markets/contact",    "redirect": "/contact?topic=data-ai",      "statusCode": 301 },
-
-    { "route": "/labs/code",                   "redirect": "/offers/code",    "statusCode": 301 },
-    { "route": "/labs/prompts",                "redirect": "/offers/prompts", "statusCode": 301 },
-    { "route": "/labs/advisory",               "redirect": "/offers/consult", "statusCode": 301 },
-    { "route": "/programs/mib-insight",        "redirect": "/offers/prompts", "statusCode": 301 },
-    { "route": "/programs/mib-insight/thanks", "redirect": "/offers/prompts/thanks", "statusCode": 301 },
-    { "route": "/engagements",                 "redirect": "/offers",         "statusCode": 301 },
-    { "route": "/programs",                    "redirect": "/offers",         "statusCode": 301 },
-
-    { "route": "/system",      "rewrite": "/system.html" },
-    { "route": "/workflows",              "redirect": "/themes",      "statusCode": 301 },
-    { "route": "/themes",                 "rewrite": "/themes.html" },
-    { "route": "/themes/front-office-trading",     "rewrite": "/themes/front-office-trading.html" },
-    { "route": "/themes/middle-office-ops",        "rewrite": "/themes/middle-office-ops.html" },
-    { "route": "/themes/compliance-surveillance",  "rewrite": "/themes/compliance-surveillance.html" },
-    { "route": "/themes/risk-analytics",           "rewrite": "/themes/risk-analytics.html" },
-    { "route": "/themes/treasury",                 "rewrite": "/themes/treasury.html" },
-    { "route": "/themes/entity-intelligence",      "rewrite": "/themes/entity-intelligence.html" },
-    { "route": "/themes/foundation-ods",           "rewrite": "/themes/foundation-ods.html" },
-    { "route": "/about",       "rewrite": "/about.html" },
-    { "route": "/contact",     "rewrite": "/contact.html" },
-    { "route": "/ma",          "rewrite": "/ma.html" },
-    { "route": "/experience",  "rewrite": "/experience.html" },
-    { "route": "/data-ai",     "rewrite": "/data-ai.html" },
-    { "route": "/data-ai/supply-chain", "rewrite": "/data-ai/supply-chain.html" },
-
-    { "route": "/offers",         "rewrite": "/offers.html" },
-    { "route": "/offers/code",    "rewrite": "/offers/code.html" },
-    { "route": "/offers/prompts",        "rewrite": "/offers/prompts.html" },
-    { "route": "/offers/prompts/thanks", "rewrite": "/offers/prompts/thanks.html" },
-    { "route": "/offers/consult", "rewrite": "/offers/consult.html" },
-
-    { "route": "/labs",        "rewrite": "/labs.html" },
-    { "route": "/integration/*",                 "allowedRoles": ["sp-clients"] },
-    { "route": "/privacy",                       "rewrite": "/privacy.html" },
-    { "route": "/terms",                         "rewrite": "/terms.html" }
+    {
+      "route": "/_next/static/*",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
+      "route": "/reality",
+      "redirect": "/",
+      "statusCode": 301
+    },
+    {
+      "route": "/data",
+      "redirect": "/system",
+      "statusCode": 301
+    },
+    {
+      "route": "/ai-direction",
+      "redirect": "/themes",
+      "statusCode": 301
+    },
+    {
+      "route": "/transformation",
+      "redirect": "/offers",
+      "statusCode": 301
+    },
+    {
+      "route": "/cdm-platform",
+      "redirect": "/system",
+      "statusCode": 301
+    },
+    {
+      "route": "/recovery-migration",
+      "redirect": "/offers",
+      "statusCode": 301
+    },
+    {
+      "route": "/m-and-a-execution",
+      "redirect": "/offers",
+      "statusCode": 301
+    },
+    {
+      "route": "/ma/system",
+      "redirect": "/ma",
+      "statusCode": 301
+    },
+    {
+      "route": "/ma/workflows",
+      "redirect": "/ma",
+      "statusCode": 301
+    },
+    {
+      "route": "/ma/offers",
+      "redirect": "/ma",
+      "statusCode": 301
+    },
+    {
+      "route": "/services",
+      "redirect": "/ma",
+      "statusCode": 301
+    },
+    {
+      "route": "/capability-enablement",
+      "redirect": "/offers",
+      "statusCode": 301
+    },
+    {
+      "route": "/how-we-work",
+      "redirect": "/system",
+      "statusCode": 301
+    },
+    {
+      "route": "/what-we-deliver",
+      "redirect": "/offers",
+      "statusCode": 301
+    },
+    {
+      "route": "/ai-ready-data",
+      "redirect": "/system",
+      "statusCode": 301
+    },
+    {
+      "route": "/intelligence",
+      "redirect": "/themes",
+      "statusCode": 301
+    },
+    {
+      "route": "/reference-architectures",
+      "redirect": "/system",
+      "statusCode": 301
+    },
+    {
+      "route": "/technology",
+      "redirect": "/data-ai",
+      "statusCode": 301
+    },
+    {
+      "route": "/ma/experience",
+      "redirect": "/experience#ma",
+      "statusCode": 301
+    },
+    {
+      "route": "/ma/approach",
+      "redirect": "/ma",
+      "statusCode": 301
+    },
+    {
+      "route": "/ma/contact",
+      "redirect": "/contact?topic=ma-execution",
+      "statusCode": 301
+    },
+    {
+      "route": "/approach",
+      "redirect": "/data-ai",
+      "statusCode": 301
+    },
+    {
+      "route": "/data-ai/experience",
+      "redirect": "/experience#data-ai",
+      "statusCode": 301
+    },
+    {
+      "route": "/data-ai/approach",
+      "redirect": "/data-ai",
+      "statusCode": 301
+    },
+    {
+      "route": "/data-ai/contact",
+      "redirect": "/contact?topic=data-ai",
+      "statusCode": 301
+    },
+    {
+      "route": "/capital-markets",
+      "redirect": "/data-ai",
+      "statusCode": 301
+    },
+    {
+      "route": "/capital-markets/experience",
+      "redirect": "/experience#data-ai",
+      "statusCode": 301
+    },
+    {
+      "route": "/capital-markets/approach",
+      "redirect": "/data-ai",
+      "statusCode": 301
+    },
+    {
+      "route": "/capital-markets/contact",
+      "redirect": "/contact?topic=data-ai",
+      "statusCode": 301
+    },
+    {
+      "route": "/labs/code",
+      "redirect": "/offers/code",
+      "statusCode": 301
+    },
+    {
+      "route": "/labs/prompts",
+      "redirect": "/offers/prompts",
+      "statusCode": 301
+    },
+    {
+      "route": "/labs/advisory",
+      "redirect": "/offers/consult",
+      "statusCode": 301
+    },
+    {
+      "route": "/programs/mib-insight",
+      "redirect": "/offers/prompts",
+      "statusCode": 301
+    },
+    {
+      "route": "/programs/mib-insight/thanks",
+      "redirect": "/offers/prompts/thanks",
+      "statusCode": 301
+    },
+    {
+      "route": "/engagements",
+      "redirect": "/offers",
+      "statusCode": 301
+    },
+    {
+      "route": "/programs",
+      "redirect": "/offers",
+      "statusCode": 301
+    },
+    {
+      "route": "/system",
+      "rewrite": "/system.html"
+    },
+    {
+      "route": "/workflows",
+      "redirect": "/themes",
+      "statusCode": 301
+    },
+    {
+      "route": "/themes",
+      "rewrite": "/themes.html"
+    },
+    {
+      "route": "/themes/front-office-trading",
+      "rewrite": "/themes/front-office-trading.html"
+    },
+    {
+      "route": "/themes/middle-office-ops",
+      "rewrite": "/themes/middle-office-ops.html"
+    },
+    {
+      "route": "/themes/compliance-surveillance",
+      "rewrite": "/themes/compliance-surveillance.html"
+    },
+    {
+      "route": "/themes/risk-analytics",
+      "rewrite": "/themes/risk-analytics.html"
+    },
+    {
+      "route": "/themes/treasury",
+      "rewrite": "/themes/treasury.html"
+    },
+    {
+      "route": "/themes/entity-intelligence",
+      "rewrite": "/themes/entity-intelligence.html"
+    },
+    {
+      "route": "/themes/foundation-ods",
+      "rewrite": "/themes/foundation-ods.html"
+    },
+    {
+      "route": "/about",
+      "rewrite": "/about.html"
+    },
+    {
+      "route": "/contact",
+      "rewrite": "/contact.html"
+    },
+    {
+      "route": "/ma",
+      "rewrite": "/ma.html"
+    },
+    {
+      "route": "/experience",
+      "rewrite": "/experience.html"
+    },
+    {
+      "route": "/data-ai",
+      "rewrite": "/data-ai.html"
+    },
+    {
+      "route": "/data-ai/supply-chain",
+      "rewrite": "/data-ai/supply-chain.html"
+    },
+    {
+      "route": "/offers",
+      "rewrite": "/offers.html"
+    },
+    {
+      "route": "/offers/code",
+      "rewrite": "/offers/code.html"
+    },
+    {
+      "route": "/offers/prompts",
+      "rewrite": "/offers/prompts.html"
+    },
+    {
+      "route": "/offers/prompts/thanks",
+      "rewrite": "/offers/prompts/thanks.html"
+    },
+    {
+      "route": "/offers/consult",
+      "rewrite": "/offers/consult.html"
+    },
+    {
+      "route": "/labs",
+      "rewrite": "/labs.html"
+    },
+    {
+      "route": "/integration/*",
+      "allowedRoles": [
+        "sp-clients"
+      ]
+    },
+    {
+      "route": "/privacy",
+      "rewrite": "/privacy.html"
+    },
+    {
+      "route": "/terms",
+      "rewrite": "/terms.html"
+    },
+    {
+      "route": "/demos/reg-reporting-dq",
+      "rewrite": "/demos/reg-reporting-dq.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "route": "/demos/reg-reporting-dq/",
+      "redirect": "/demos/reg-reporting-dq",
+      "statusCode": 301
+    },
+    {
+      "route": "/demos/*.mp4",
+      "headers": {
+        "Cache-Control": "public, max-age=86400",
+        "X-Robots-Tag": "noindex, nofollow, noarchive"
+      }
+    },
+    {
+      "route": "/demos/*.png",
+      "headers": {
+        "Cache-Control": "public, max-age=86400",
+        "X-Robots-Tag": "noindex, nofollow, noarchive"
+      }
+    }
   ],
   "responseOverrides": {
     "401": {
@@ -88,6 +334,7 @@
   "mimeTypes": {
     ".json": "application/json",
     ".woff2": "font/woff2",
-    ".woff": "font/woff"
+    ".woff": "font/woff",
+    ".mp4": "video/mp4"
   }
 }
