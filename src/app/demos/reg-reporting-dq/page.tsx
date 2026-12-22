@@ -98,12 +98,12 @@ export default function RegReportingDqDemoPage() {
         <section aria-label="Walkthrough video" className="mb-10">
           <DemoWalkthroughPlayer
             slug="reg-reporting-dq"
-            src="/demos/reg-reporting-dq-walkthrough.mp4"
+            src="/demos/reg-reporting-dq-walkthrough-v3.mp4"
             poster="/demos/reg-reporting-dq-poster.png"
             title="Fixing regulatory reporting data issues at source: 2-minute narrated walkthrough"
           />
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-homev3-text-faint">
-            <span>Duration: 2m 05s · Narrated audio</span>
+            <span>Duration: 2m 20s · Narrated audio</span>
             <span>Upstream of trade repository submission · Open FINOS CDM</span>
           </div>
         </section>
