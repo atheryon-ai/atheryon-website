@@ -297,19 +297,7 @@
       }
     },
     {
-      "route": "/demos/reg-reporting-dq/",
-      "redirect": "/demos/reg-reporting-dq",
-      "statusCode": 301
-    },
-    {
-      "route": "/demos/*.mp4",
-      "headers": {
-        "Cache-Control": "public, max-age=86400",
-        "X-Robots-Tag": "noindex, nofollow, noarchive"
-      }
-    },
-    {
-      "route": "/demos/*.png",
+      "route": "/demos/*",
       "headers": {
         "Cache-Control": "public, max-age=86400",
         "X-Robots-Tag": "noindex, nofollow, noarchive"
