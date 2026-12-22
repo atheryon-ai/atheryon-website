@@ -98,7 +98,7 @@ export default function RegReportingDqDemoPage() {
         <section aria-label="Walkthrough video" className="mb-10">
           <DemoWalkthroughPlayer
             slug="reg-reporting-dq"
-            src="/demos/reg-reporting-dq-walkthrough-v3.mp4"
+            src="/demos/reg-reporting-dq-walkthrough.mp4?v=generic-20261223"
             poster="/demos/reg-reporting-dq-poster.png"
             title="Fixing regulatory reporting data issues at source: 2-minute narrated walkthrough"
           />
