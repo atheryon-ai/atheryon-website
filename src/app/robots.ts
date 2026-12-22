@@ -11,11 +11,11 @@ export const dynamic = 'force-static'
 export default function robots(): MetadataRoute.Robots {
   if (process.env.NEXT_PUBLIC_NOINDEX === 'true') {
     return {
-      rules: { userAgent: '*', allow: '/' },
+      rules: { userAgent: '*', allow: '/', disallow: '/demos/' },
     }
   }
   return {
-    rules: { userAgent: '*', allow: '/' },
+    rules: { userAgent: '*', allow: '/', disallow: '/demos/' },
     sitemap: 'https://atheryon.com.au/sitemap.xml',
   }
 }
