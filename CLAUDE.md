@@ -46,7 +46,7 @@ One route group, `(cm)`, rendering the nav + footer shell for every route:
 - `staticwebapp.config.json` — Azure SWA routes, redirects, auth (sp-clients role on `/integration/*`). All redirects go here (static export = no Next redirects).
 
 ## Sibling repo
-`/Users/terencetsakiris/repos/labs-platform/` is the source for:
+`~/repos/labs-platform/` is the source for:
 - `src/lib/themes/themes.ts` → manually copy to `src/content/themes.ts`
 - `public/menu-themes-thumbs/t-*.png` → manually copy to `public/menu-themes-thumbs/`
 
