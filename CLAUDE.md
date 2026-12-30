@@ -46,7 +46,7 @@ One route group, `(cm)`, rendering the nav + footer shell for every route:
 - `staticwebapp.config.json` — Azure SWA routes, redirects, auth (sp-clients role on `/integration/*`). All redirects go here (static export = no Next redirects).
 
 ## Sibling repo
-`/Users/terencetsakiris/repos/labs-platform/` is the source for:
+`~/repos/labs-platform/` is the source for:
 - `src/lib/themes/themes.ts` → manually copy to `src/content/themes.ts`
 - `public/menu-themes-thumbs/t-*.png` → manually copy to `public/menu-themes-thumbs/`
 
@@ -59,7 +59,7 @@ Re-sync after upstream changes; there is no build-time link.
 ## Commands
 - `npx next build` — build + typecheck
 - `npx next dev` — local dev (port 3000)
-- `npx playwright test --project=chromium` — the suite CI runs (68 tests, ~1 min). There is no `npm test` script; `playwright.config.ts` defines a single `chromium` project and starts `next dev` itself via `webServer`.
+- `npx playwright test --project=chromium` — the suite CI runs (81 tests, ~1 min). There is no `npm test` script; `playwright.config.ts` defines a single `chromium` project and starts `next dev` itself via `webServer`.
 - `npx playwright test tests/<file>` — targeted
 - `npm run verify:production-ready` — runs the design lint, then greps the BUILT `out/` for `REPLACE_ME` and `{{PLACEHOLDER}}` leaks. Run `next build` first; it errors if `out/` is missing.
 
