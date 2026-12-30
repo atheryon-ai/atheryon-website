@@ -62,6 +62,19 @@ const HIGHLIGHTS = [
   },
 ] as const
 
+const OFFER = {
+  label: 'The engagement',
+  heading: 'Prove one report before it is submitted',
+  body: 'A fixed-scope diagnostic on one report or dataset you choose, run inside your environment under your security controls. At the readout you hold a tested list of where the report is wrong and what each fix would cost.',
+  shape: 'Scoped as a 2–4 week build on one feed.',
+  price: 'A$45,000 fixed fee, excluding GST.',
+  terms: '50% on signature, 50% at the readout.',
+  cta: { label: 'Scope one feed', href: '/contact?topic=data-ai' },
+} as const
+
+const ENTITY_FOOTER =
+  "Delivered as fixed-scope professional services by Direct2Client Pty Ltd (ACN 615 197 567) t/as Atheryon, in the client's environment or on synthetic data. Not a hosted service."
+
 export default function RegReportingDqDemoPage() {
   return (
     <div className="min-h-screen bg-homev3-bg text-warm-white flex flex-col">
@@ -108,6 +121,35 @@ export default function RegReportingDqDemoPage() {
           </div>
         </section>
 
+        <section
+          aria-labelledby="offer-heading"
+          className="mb-10 border border-homev3-border p-6 md:p-8"
+        >
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-bronze mb-3">
+            {OFFER.label}
+          </p>
+          <h2
+            id="offer-heading"
+            className="font-display text-2xl md:text-3xl font-normal tracking-tight text-warm-white mb-4"
+          >
+            {OFFER.heading}
+          </h2>
+          <p className="max-w-3xl font-sans text-base leading-relaxed text-homev3-text-soft mb-6">
+            {OFFER.body}
+          </p>
+          <ul className="max-w-3xl border-t border-homev3-border pt-5 mb-6 font-sans text-base leading-relaxed text-warm-white">
+            <li>{OFFER.shape}</li>
+            <li>{OFFER.price}</li>
+            <li className="mt-1 text-sm text-homev3-text-soft">{OFFER.terms}</li>
+          </ul>
+          <Link
+            href={OFFER.cta.href}
+            className="inline-flex items-center px-5 py-3.5 border border-homev3-border-strong font-mono text-xs tracking-[0.12em] text-warm-white hover:text-bronze transition-colors"
+          >
+            {OFFER.cta.label}
+          </Link>
+        </section>
+
         <section aria-label="Walkthrough highlights" className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {HIGHLIGHTS.map((item) => (
             <div
@@ -129,9 +171,14 @@ export default function RegReportingDqDemoPage() {
       </main>
 
       <footer className="border-t border-homev3-border">
-        <div className="max-w-5xl mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-homev3-text-faint">
-          <span>Atheryon · Unlisted walkthrough</span>
-          <span>Synthetic bank sample · No client or live data</span>
+        <div className="max-w-5xl mx-auto px-6 py-6 font-mono text-xs text-homev3-text-faint">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span>Atheryon · Unlisted walkthrough</span>
+            <span>Synthetic bank sample · No client or live data</span>
+          </div>
+          <p className="mt-4 max-w-3xl font-sans leading-relaxed text-homev3-text-soft">
+            {ENTITY_FOOTER}
+          </p>
         </div>
       </footer>
     </div>

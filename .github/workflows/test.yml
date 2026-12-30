@@ -24,7 +24,9 @@ env:
 
 jobs:
   playwright:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest is now 26.04, which Playwright 1.57 cannot install
+    # Chromium on. Unpin after upgrading Playwright to a version that supports it.
+    runs-on: ubuntu-24.04
     name: Playwright (chromium)
     steps:
       - name: Checkout
